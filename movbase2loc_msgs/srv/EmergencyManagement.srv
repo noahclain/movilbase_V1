@@ -1,0 +1,25 @@
+########################################
+# CONSTANTS
+########################################
+uint8 REGISTER         = 0
+uint8 FORCE_STOP       = 253
+uint8 FORCE_PAUSE      = 254
+uint8 UNLOCK_FORCING   = 255
+
+uint8 SET_EMERGENCY    = 1
+uint8 CLEAR_EMERGENCY  = 2
+
+uint8 PAUSED   = 1
+uint8 STOPED   = 2
+
+########################################
+# Messages
+########################################
+uint8 emergency_action # Acción a realizar (SET_EMERGENCY / CLEAR_EMERGENCY) o (PAUSED / STOPED)
+uint8 emergency_id # ID de la emergencia
+                        # REGISTER para registrar una nueva emergencia
+                        # FORCE_STOP para forzar la detención
+                        # FORCE_PAUSE para forzar la pausa
+                        # UNLOCK_FORCING para desbloquear el forzamiento
+---
+uint8 emergency_id # ID de la emergencia

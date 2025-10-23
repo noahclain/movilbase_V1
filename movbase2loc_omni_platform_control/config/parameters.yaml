@@ -1,0 +1,13 @@
+/**:
+  ros__parameters:
+    Dimensions:
+      L: 0.3915
+      R: 0.0625
+    Inertial:
+      Mb: 31.5
+      Ib: 1.95876059
+      Ir: 0.00094375
+    Control:
+      Kp: 8.0
+      Kd: 4.0
+    Model: omnidirectional

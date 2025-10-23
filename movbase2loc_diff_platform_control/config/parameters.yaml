@@ -1,0 +1,20 @@
+/**:
+  ros__parameters:
+    Lengths:
+      L1: 0.3565
+      L2: 0.3565
+      a: 0.14715
+      b: 0.40458
+      d: 0.022
+    Radius:
+      Rf: 0.109
+      Rc: 0.025
+    Inertial:
+      Mb: 33.5
+      Ib: 2.35820677
+      IRf: 0.0087959
+      IRc: 6.3e-05
+    Control:
+      Kp: 8.0
+      Kd: 4.0
+    Model: differential

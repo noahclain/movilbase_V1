@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<robot>
+    <!-- ros2_control hardware description -->
+    <ros2_control name="PlatformDiffBot" type="system">
+        <hardware>
+            <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+        </hardware>
+        <!-- Right wheel -->
+        <joint name="right_wheel_joint">
+            <command_interface name="effort">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+
+        <!-- Left wheel -->
+        <joint name="left_wheel_joint">
+            <command_interface name="effort">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+    </ros2_control>
+
+    <gazebo>
+        <plugin filename="gz_ros2_control-system" name="ign_ros2_control::IgnitionROS2ControlPlugin">
+            <parameters>$(find movbase2loc_gazebo_sim)/config/diff_controllers.yaml</parameters>
+        </plugin>
+    </gazebo>
+</robot>

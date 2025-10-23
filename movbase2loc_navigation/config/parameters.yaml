@@ -1,0 +1,7 @@
+/**:
+  ros__parameters:
+    Trajectory:
+      file: "/trajectories/Diferencial/trajectoryCircle.txt"
+      step_time: 0.01
+    Ultrasonic:
+      min_distance: 0.3

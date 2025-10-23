@@ -1,0 +1,4 @@
+bool reading
+geometry_msgs/Pose2D position
+geometry_msgs/Pose2D velocity
+geometry_msgs/Pose2D acceleration

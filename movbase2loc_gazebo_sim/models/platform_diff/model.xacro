@@ -1,0 +1,226 @@
+<?xml version="1.0"?>
+
+<robot name="platform_diff"
+  xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <version>0.1.0</version>
+
+  <!-- Posicion de la base -->
+  <xacro:property name="base_x" value="0.0" />
+  <xacro:property name="base_y" value="0.14924" />
+  <xacro:property name="base_z" value="0.204" />
+
+  <!-- Posiciones de montaje de las ruedas -->
+  <xacro:property name="wheel_x" value="0.35661" />
+  <xacro:property name="wheel_y" value="-0.14715" />
+  <xacro:property name="wheel_z" value="-0.095118" />
+
+  <!-- Propiedades de las ruedas -->
+  <xacro:property name="wheel_radius" value="0.109" />
+
+  <!-- Incluir Sensores -->
+  <xacro:include filename="$(find movbase2loc_gazebo_sim)/models/platform_diff/sensors.xacro" />
+
+  <!-- Incluir Controladores -->
+  <xacro:include filename="$(find movbase2loc_gazebo_sim)/models/platform_diff/controllers.xacro" />
+
+  <!-- Base footprint se ubica en el suelo bajo el robot -->
+  <link name="base_footprint"/>
+
+  <!-- Base Link -->
+  <link name="base">
+    <inertial>
+      <origin xyz="${base_x} ${base_y} ${base_z}" rpy="0 0 0" />
+      <mass value="30" />
+      <inertia ixx="1.05955476" ixy="0.00019597" ixz="-0.00089942" iyy="0.95219378" iyz="-0.02398211" izz="1.6994996" />
+    </inertial>
+    <visual>
+      <origin xyz="${base_x} ${base_y} ${base_z}" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="$(find movbase2loc_gazebo_sim)/models/platform_diff/meshes/base.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="${base_x} ${base_y} ${base_z}" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="$(find movbase2loc_gazebo_sim)/models/platform_diff/meshes/base_collision.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="base_footprint" />
+    <child link="base" />
+  </joint>
+
+  <!-- Rueda Izquierda -->
+  <link name="left_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.5" />
+      <inertia ixx="0.0087959" ixy="0" ixz="0" iyy="0.00480961" iyz="0" izz="0.00480961" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="$(find movbase2loc_gazebo_sim)/models/platform_diff/meshes/left_wheel.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.57079632679 0" />
+      <geometry>
+        <cylinder length="0.01" radius="0.109" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <origin xyz="${base_x - wheel_x} ${base_y + wheel_y} ${base_z + wheel_z}" rpy="0 0 0" />
+    <parent link="base" />
+    <child link="left_wheel" />
+    <axis xyz="-1 0 0" />
+  </joint>
+
+  <!-- Rueda Derecha -->
+  <link name="right_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.5" />
+      <inertia ixx="0.0087959" ixy="0" ixz="0" iyy="0.00480961" iyz="0" izz="0.00480961" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="$(find movbase2loc_gazebo_sim)/models/platform_diff/meshes/right_wheel.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.57079632679 0" />
+      <geometry>
+        <cylinder length="0.01" radius="0.109" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <origin xyz="${base_x + wheel_x} ${base_y + wheel_y} ${base_z + wheel_z}" rpy="0 0 0" />
+    <parent link="base" />
+    <child link="right_wheel" />
+    <axis xyz="-1 0 0" />
+  </joint>
+
+  <!-- Soporte de la Rueda Caster -->
+  <link name="caster_wheel_holder">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.3" />
+      <inertia ixx="0.00013664" ixy="0" ixz="0" iyy="0.00017353" iyz="-0.00003213" izz="0.0001349" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0.13985 0" />
+      <geometry>
+        <mesh filename="$(find movbase2loc_gazebo_sim)/models/platform_diff/meshes/caster_wheel_holder_collision.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="$(find movbase2loc_gazebo_sim)/models/platform_diff/meshes/caster_wheel_holder_collision.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="caster_wheel_holder_joint" type="continuous">
+    <origin xyz="${base_x} ${base_y + 0.404581126827681} ${base_z - 0.1501183}" rpy="1.5707963267949 0 0" />
+    <parent link="base" />
+    <child link="caster_wheel_holder" />
+    <axis xyz="0 1 0" />
+  </joint>
+
+  <!-- Rueda Caster -->
+  <link name="caster_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.2" />
+      <inertia ixx="6.3e-05" ixy="0" ixz="0" iyy="4.655e-5" iyz="0" izz="4.655e-5" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="$(find movbase2loc_gazebo_sim)/models/platform_diff/meshes/caster_wheel.STL" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.02607 0 0" rpy="0 1.57079632679 0" />
+      <geometry>
+        <cylinder length="0.02" radius="0.025" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="caster_wheel_joint" type="continuous">
+    <origin xyz="0.0265 -0.029 0.022" rpy="0 0 0" />
+    <parent link="caster_wheel_holder" />
+    <child link="caster_wheel" />
+    <axis xyz="-1 0 0" />
+  </joint>
+
+  <!-- ====================================
+                      Gazebo
+       ==================================== -->
+  <!-- Colores y propiedades de roce -->
+  <gazebo reference="base">
+    <visual>
+      <material>
+        <ambient>0.28 0.28 0.28 1.0</ambient>
+        <diffuse>0.5 0.5 0.5 1.0</diffuse>
+        <specular>0.7 0.7 0.7 1.0</specular>
+        <emissive>0.0 0.0 0.0 0.0</emissive>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="right_wheel">
+    <mu1>0.7</mu1>
+    <kp>1e+6</kp>
+    <kd>10.0</kd>
+    <visual>
+      <material>
+        <ambient>0.1 0.1 0.1 1.0</ambient>
+        <diffuse>0.1 0.1 0.1 1.0</diffuse>
+        <specular>0.05 0.05 0.05 1.0</specular>
+        <emissive>0.0 0.0 0.0 0.0</emissive>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="left_wheel">
+    <mu1>0.7</mu1>
+    <kp>1e+6</kp>
+    <kd>10.0</kd>
+    <visual>
+      <material>
+        <ambient>0.1 0.1 0.1 1.0</ambient>
+        <diffuse>0.1 0.1 0.1 1.0</diffuse>
+        <specular>0.05 0.05 0.05 1.0</specular>
+        <emissive>0.0 0.0 0.0 0.0</emissive>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="caster_wheel_holder">
+    <material>Gazebo/Red</material>
+  </gazebo>
+  <gazebo reference="caster_wheel">
+    <mu1>0.7</mu1>
+    <kp>1e+6</kp>
+    <kd>1.0</kd>
+    <visual>
+      <material>
+        <ambient>0.1 0.1 0.1 1.0</ambient>
+        <diffuse>0.1 0.1 0.1 1.0</diffuse>
+        <specular>0.05 0.05 0.05 1.0</specular>
+        <emissive>0.0 0.0 0.0 0.0</emissive>
+      </material>
+    </visual>
+  </gazebo>
+
+</robot>
